@@ -1,4 +1,140 @@
 package be.kdg.battleship.domain;
 
+import java.time.LocalDateTime;
+import java.util.*;
+
 public class Game {
+
+    private UUID id;
+    private UUID player1Id;
+    private UUID player2Id;
+    private Map<UUID, Board> boards = new HashMap<>();
+    private UUID currentPlayerId;
+    private LocalDateTime startDateTime;
+    private List<Turn> turns = new ArrayList<>();
+
+    public Game(UUID id, UUID player1Id, UUID player2Id) {
+        this.id = id;
+        this.player1Id = player1Id;
+        this.currentPlayerId = player1Id;
+        this.player2Id = player2Id;
+        this.startDateTime = LocalDateTime.now();
+        createBoards();
+    }
+
+    public Game(UUID id, UUID player1Id, UUID player2Id, Map<UUID, Board> boards, UUID currentPlayerId, LocalDateTime startDateTime) {
+        this.id = id;
+        this.player1Id = player1Id;
+        this.player2Id = player2Id;
+        this.boards = boards;
+        this.currentPlayerId = currentPlayerId;
+        this.startDateTime = startDateTime;
+    }
+
+    public boolean hasPlayer(UUID playerId) {
+        return playerId.equals(playerId) || player2Id.equals(playerId);
+    }
+    public void createBoards(){
+        Board player1Board = new Board( 10);
+        boards.put(player1Id, player1Board);
+        Board player2Board = new Board( 10);
+        boards.put(player2Id, player2Board);
+    }
+
+    private void switchTurn(){
+        this.currentPlayerId = (this.currentPlayerId.equals(player1Id) ? player2Id : player1Id);
+    }
+
+    public boolean playerCanTakeTurn(UUID playerId){
+        return this.currentPlayerId.equals(playerId);
+    }
+
+    public Turn takeTurn( int attackX, int attackY){
+        UUID enemyPlayer = currentPlayerId.equals(player1Id) ? player2Id : player1Id;
+        Board board = boards.get(enemyPlayer);
+        Turn turn = new Turn(currentPlayerId, attackX, attackY);
+        board.takeTurn(turn);
+        turns.add(turn);
+        switchTurn();
+        return turn;
+    }
+
+    public boolean isOver(){
+        for (Board board : boards.values()) {
+            if (board != null && board.allShipsSunk()) {
+                return true;
+            }
+        }
+        return false;
+    }
+    public void addTurn(Turn turn){
+        turns.add(turn);
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public UUID getPlayer1Id() {
+        return player1Id;
+    }
+
+    public void setPlayer1Id(UUID player1Id) {
+        this.player1Id = player1Id;
+    }
+
+    public UUID getPlayer2Id() {
+        return player2Id;
+    }
+
+    public void setPlayer2Id(UUID player2Id) {
+        this.player2Id = player2Id;
+    }
+
+    public Map<UUID, Board> getBoards() {
+        return boards;
+    }
+
+    public void setBoards(Map<UUID, Board> boards) {
+        this.boards = boards;
+    }
+
+    public UUID getCurrentPlayerId() {
+        return currentPlayerId;
+    }
+
+    public void setCurrentPlayerId(UUID currentPlayerId) {
+        this.currentPlayerId = currentPlayerId;
+    }
+
+    public LocalDateTime getStartDateTime() {
+        return startDateTime;
+    }
+
+    public void setStartDateTime(LocalDateTime startDateTime) {
+        this.startDateTime = startDateTime;
+    }
+
+    public List<Turn> getTurns() {
+        return turns;
+    }
+
+    public void setTurns(List<Turn> turns) {
+        this.turns = turns;
+    }
+
+    @Override
+    public String toString() {
+        return "Game{" +
+                "id=" + id +
+                ", player1Id=" + player1Id +
+                ", player2Id=" + player2Id +
+                ", currentPlayerId=" + currentPlayerId +
+                ", startDateTime=" + startDateTime +
+                '}';
+    }
 }
