@@ -1,6 +1,8 @@
-package be.kdg.battleship.domain;
+package be.kdg.battleship;
 
-import java.util.Random;
+import be.kdg.battleship.domain.Board;
+import be.kdg.battleship.domain.Turn;
+
 import java.util.Scanner;
 import java.util.UUID;
 
@@ -9,13 +11,13 @@ public class CommandLineGame {
         Scanner scanner = new Scanner(System.in);
         final String EXIT_STRING = "quit"; // Define the string to end the loop
         boolean running = true;
-        Board board = new Board(UUID.randomUUID(), 10);
+        Board board = new Board( 10);
         board.showBoard();
         while (running) {
             System.out.println("Enter two numeric inputs between 0 and 9, or type \"" + EXIT_STRING + "\" to quit:");
 
 
-            // Read the first input
+            // Read the x input
             System.out.print("X coordinate: ");
             String input1 = scanner.nextLine();
 
@@ -25,7 +27,7 @@ public class CommandLineGame {
                 break;
             }
 
-            // Read the second input
+            // Read the y input
             System.out.print("Y coordinate: ");
             String input2 = scanner.nextLine();
 
@@ -42,7 +44,7 @@ public class CommandLineGame {
 
                 // Validate that the inputs are between 0 and 9
                 if (xCoord >= 0 && xCoord <= 9 && yCoord >= 0 && yCoord <= 9) {
-                    board.playTurn(xCoord, yCoord);
+                    board.takeTurn(new Turn(UUID.randomUUID(),xCoord, yCoord));
                     System.out.println();
                     board.showBoard();
                 } else {

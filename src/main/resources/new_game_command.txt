@@ -1,0 +1,13 @@
+ curl -s -u myuser:mypassword -H "Accept: application/json" -H "Content-Type:application/json" -X POST -d'{
+     "vhost": "/",
+     "name": "games_topic_exchange",
+"properties": {},
+"routing_key": "game.battleship.start",
+ "delivery_mode": "1",
+ "payload": "{\"player1Id\":\"fff2deb7-7bf2-43d5-8897-4ddd8edc6ab1\",\"player2Id\":\"e12bb6fd-8e23-40fd-95cc-f318abf3c38c\",\"matchId\":\"b5e26938-7d4f-445d-8c61-a3335b1d100a\"}",
+ "headers": {},
+  "props": {},
+ "payload_encoding": "string"
+  }' http://localhost:15672/api/exchanges/%2F/games_topic_exchange/publish
+
+

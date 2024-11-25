@@ -1,0 +1,20 @@
+services:
+
+  postgres_battleship_db:
+    image: postgres
+    environment:
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_USER=user
+      - POSTGRES_DB=battleship_db
+    ports:
+      - '5432:5432'
+    networks:
+      - battleship
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+
+networks:
+  battleship:
+    name: battleship-back-network
+    driver: bridge
+
