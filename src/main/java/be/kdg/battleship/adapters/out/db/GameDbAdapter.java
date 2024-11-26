@@ -35,7 +35,7 @@ public class GameDbAdapter implements GameCreatedPort, GameLoadPort, GameUpdateP
         this.boardRepository = boardRepository;
     }
 
-    public BoardJpaEntity mapBoardToBoardJpa(GameJpaEntity game, UUID playerId, Board board){
+    public BoardJpaEntity mapBoardToBoardJpa(GameJpaEntity game, UUID playerId, Board board) {
         return new BoardJpaEntity(board.getId(), board.getBoardLength(), playerId, game);
     }
 
@@ -55,7 +55,9 @@ public class GameDbAdapter implements GameCreatedPort, GameLoadPort, GameUpdateP
             Cell cell = new Cell(
                     cellJpaEntity.getId(),
                     cellJpaEntity.getHitStatus(),
-                    cellJpaEntity.getOccupiedStatus()
+                    cellJpaEntity.getOccupiedStatus(),
+                    cellJpaEntity.getxCoord(),
+                    cellJpaEntity.getyCoord()
             );
             if (cellJpaEntity.getShip() != null) {
                 ShipJpaEntity shipJpaEntity = cellJpaEntity.getShip();
@@ -72,19 +74,47 @@ public class GameDbAdapter implements GameCreatedPort, GameLoadPort, GameUpdateP
 
     }
 
+    private void loadCellsOfShip(Ship ship) {
+        List<CellJpaEntity> cellJpaEntityList = cellRepository.findByShip_Id(ship.getId());
+        int requiredSize = ship.getType().length;
+
+        if (cellJpaEntityList.size() != requiredSize) {
+            throw new IllegalStateException("Begin size " + cellJpaEntityList.size() +
+                    " is not equal to fixed size " + requiredSize);
+        }
+
+
+        Cell[] cells = new Cell[requiredSize];
+        for (int i = 0; i < requiredSize; i++) {
+            CellJpaEntity cellJpa = cellJpaEntityList.get(i);
+            cells[i] = new Cell(
+                    cellJpa.getId(),
+                    cellJpa.getHitStatus(),
+                    cellJpa.getOccupiedStatus(),
+                    cellJpa.getxCoord(),
+                    cellJpa.getyCoord()
+            );
+        }
+        ship.setCells(cells);
+    }
+
     @Override
     public Optional<Game> loadGame(UUID id) {
+        LOGGER.info("GameDbAdapter is loading game with id {}",id);
         Optional<GameJpaEntity> gameJpaEntityOptional = gameRepository.findById(id);
         if (gameJpaEntityOptional.isPresent()) {
+            LOGGER.info("GameDbAdapter found game with id {}",id);
             GameJpaEntity gameJpaEntity = gameJpaEntityOptional.get();
             Map<UUID, Board> boardMap = new HashMap<>();
             UUID player1Id = gameJpaEntity.getPlayer1Id();
             UUID player2Id = gameJpaEntity.getPlayer2Id();
             Optional<BoardJpaEntity> boardJpa1Optional = boardRepository.findBoardJpaEntityByPlayerIdAndGame_Id(player1Id, gameJpaEntity.getId());
             Optional<BoardJpaEntity> boardJpa2Optional = boardRepository.findBoardJpaEntityByPlayerIdAndGame_Id(player2Id, gameJpaEntity.getId());
-            if (boardJpa1Optional.isPresent() && boardJpa2Optional.isPresent()){
+            if (boardJpa1Optional.isPresent() && boardJpa2Optional.isPresent()) {
                 Board board1 = mapBoardJpaToBoard(boardJpa1Optional.get());
+                board1.getShips().forEach(this::loadCellsOfShip);
                 Board board2 = mapBoardJpaToBoard(boardJpa2Optional.get());
+                board2.getShips().forEach(this::loadCellsOfShip);
                 boardMap.put(player1Id, board1);
                 boardMap.put(player2Id, board2);
                 return Optional.of(
@@ -99,19 +129,19 @@ public class GameDbAdapter implements GameCreatedPort, GameLoadPort, GameUpdateP
                 );
 
             }
-
-
         }
+        LOGGER.info("GameDbAdapter could not find game with id {}, returning empty optional",id);
         return Optional.empty();
     }
 
     @Override
     public void updateGame(Game game) {
-
+        saveGame(game);
     }
 
-    private ShipJpaEntity mapShipToShipJpa(Ship ship, BoardJpaEntity boardJpa){
+    private ShipJpaEntity mapShipToShipJpa(Ship ship, BoardJpaEntity boardJpa) {
         System.out.println(ship);
+
         return new ShipJpaEntity(
                 ship.getId(),
                 boardJpa,
@@ -121,13 +151,13 @@ public class GameDbAdapter implements GameCreatedPort, GameLoadPort, GameUpdateP
         );
     }
 
-    private void saveCellsOfBoard(Cell[][] cells, BoardJpaEntity board){
-
+    private void saveCellsOfBoard(Cell[][] cells, BoardJpaEntity board) {
+        System.out.println(Arrays.deepToString(cells));
         for (int y = 0; y < cells.length; y++) {
             for (int x = 0; x < cells[y].length; x++) {
                 Cell cell = cells[y][x];
                 ShipJpaEntity shipJpaEntity = (cell.getShip() != null) ? mapShipToShipJpa(cell.getShip(), board) : null;
-                if (shipJpaEntity != null){
+                if (shipJpaEntity != null) {
                     shipRepository.save(shipJpaEntity);
                 }
                 CellJpaEntity cellJpa = new CellJpaEntity(
@@ -144,9 +174,7 @@ public class GameDbAdapter implements GameCreatedPort, GameLoadPort, GameUpdateP
         }
     }
 
-    @Override
-    public Game gameCreated(Game game) {
-        LOGGER.info("GameDbAdapter is running gameCreated with game {}", game);
+    private void saveGame(Game game) {
         GameJpaEntity gameJpaEntity = new GameJpaEntity(
                 game.getId(),
                 game.getPlayer1Id(),
@@ -158,7 +186,7 @@ public class GameDbAdapter implements GameCreatedPort, GameLoadPort, GameUpdateP
 
         UUID player1Id = game.getPlayer1Id();
         Board board1 = game.getBoards().get(player1Id);
-        BoardJpaEntity boardJpa1 = mapBoardToBoardJpa(gameJpa,player1Id, board1);
+        BoardJpaEntity boardJpa1 = mapBoardToBoardJpa(gameJpa, player1Id, board1);
         boardJpa1 = boardRepository.save(boardJpa1);
 
         Board board2 = game.getBoards().get(game.getPlayer2Id());
@@ -169,7 +197,12 @@ public class GameDbAdapter implements GameCreatedPort, GameLoadPort, GameUpdateP
 
         saveCellsOfBoard(board1.getCells(), boardJpa1);
         saveCellsOfBoard(board2.getCells(), boardJpa2);
+    }
 
+    @Override
+    public Game gameCreated(Game game) {
+        LOGGER.info("GameDbAdapter is running gameCreated with game {}", game);
+        saveGame(game);
         return game;
     }
 }

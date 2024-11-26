@@ -26,6 +26,8 @@ public class ShipJpaEntity {
     @Column(name="number_of_hits")
     private int numHits = 0;
 
+
+
     public UUID getId() {
         return id;
     }

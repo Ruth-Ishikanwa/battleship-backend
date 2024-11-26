@@ -32,7 +32,7 @@ public class Board {
     public void initializeCells() {
         for (int i = 0; i < cells.length; i++) {
             for (int j = 0; j < cells[i].length; j++) {
-                cells[i][j] = new Cell();
+                cells[i][j] = new Cell(j, i);
             }
         }
     }
@@ -75,6 +75,7 @@ public class Board {
                 xCoord++;
             }
         }
+        ship.setCells(shipCells);
     }
 
     public int[] getStartingCoordinates(int shipLength, boolean vertical) {
@@ -134,9 +135,10 @@ public class Board {
     }
 
 
-    public void takeTurn(Turn turn){
+    public Turn takeTurn(Turn turn){
         Cell cell = cells[turn.getAttackY()][turn.getAttackX()];
         cell.hit();
+        return turn;
     }
 
     public boolean allShipsSunk() {

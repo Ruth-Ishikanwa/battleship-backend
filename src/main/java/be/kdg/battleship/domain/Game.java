@@ -11,7 +11,7 @@ public class Game {
     private Map<UUID, Board> boards = new HashMap<>();
     private UUID currentPlayerId;
     private LocalDateTime startDateTime;
-    private List<Turn> turns = new ArrayList<>();
+
 
     public Game(UUID id, UUID player1Id, UUID player2Id) {
         this.id = id;
@@ -54,7 +54,6 @@ public class Game {
         Board board = boards.get(enemyPlayer);
         Turn turn = new Turn(currentPlayerId, attackX, attackY);
         board.takeTurn(turn);
-        turns.add(turn);
         switchTurn();
         return turn;
     }
@@ -67,9 +66,7 @@ public class Game {
         }
         return false;
     }
-    public void addTurn(Turn turn){
-        turns.add(turn);
-    }
+
 
     public UUID getId() {
         return id;
@@ -117,14 +114,6 @@ public class Game {
 
     public void setStartDateTime(LocalDateTime startDateTime) {
         this.startDateTime = startDateTime;
-    }
-
-    public List<Turn> getTurns() {
-        return turns;
-    }
-
-    public void setTurns(List<Turn> turns) {
-        this.turns = turns;
     }
 
     @Override
