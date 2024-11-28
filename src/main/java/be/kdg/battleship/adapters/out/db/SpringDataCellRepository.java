@@ -10,4 +10,5 @@ import java.util.UUID;
 
 public interface SpringDataCellRepository extends JpaRepository<CellJpaEntity, UUID> {
     public List<CellJpaEntity> findByBoard_Id(UUID boardId);
+    public List<CellJpaEntity> findByShip_Id(UUID shipId);
 }

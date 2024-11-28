@@ -1,5 +1,6 @@
 package be.kdg.battleship.domain;
 
+import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 
@@ -8,6 +9,7 @@ public class Ship {
     private ShipType type;
     private ShipStatus status;
     private int numHits = 0;
+    private Cell[] cells;
 
 
     public Ship(UUID id, ShipType type, ShipStatus status, int numHits) {
@@ -88,4 +90,11 @@ public class Ship {
     }
 
 
+    public void setCells(Cell[] cells) {
+        this.cells = cells;
+    }
+
+    public Cell[] getCells() {
+        return cells;
+    }
 }

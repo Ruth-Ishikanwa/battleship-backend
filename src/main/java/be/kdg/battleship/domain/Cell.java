@@ -4,20 +4,26 @@ import java.util.UUID;
 
 public class Cell {
     private UUID id;
+    private int xCoordinate;
+    private int yCoordinate;
     private HitStatus hitStatus;
     private OccupiedStatus occupiedStatus;
     private Ship ship;
 
-    public Cell(UUID id, HitStatus hitStatus, OccupiedStatus occupiedStatus) {
+    public Cell(UUID id, HitStatus hitStatus, OccupiedStatus occupiedStatus, int x, int y) {
         this.id = id;
         this.hitStatus = hitStatus;
         this.occupiedStatus = occupiedStatus;
+        this.xCoordinate = x;
+        this.yCoordinate = y;
     }
 
-    public Cell() {
+    public Cell(int x, int y) {
         this.id = UUID.randomUUID();
         this.hitStatus = HitStatus.UNHIT;
         this.occupiedStatus = OccupiedStatus.EMPTY;
+        this.xCoordinate = x;
+        this.yCoordinate = y;
     }
 
     public boolean isOccupied (){
@@ -95,4 +101,30 @@ public class Cell {
         }
     }
 
+    public int getxCoordinate() {
+        return xCoordinate;
+    }
+
+    public void setxCoordinate(int xCoordinate) {
+        this.xCoordinate = xCoordinate;
+    }
+
+    public int getyCoordinate() {
+        return yCoordinate;
+    }
+
+    public void setyCoordinate(int yCoordinate) {
+        this.yCoordinate = yCoordinate;
+    }
+
+    @Override
+    public String toString() {
+        return "Cell{" +
+                "id=" + id +
+                ", xCoordinate=" + xCoordinate +
+                ", yCoordinate=" + yCoordinate +
+                ", hitStatus=" + hitStatus +
+                ", occupiedStatus=" + occupiedStatus +
+                '}';
+    }
 }
