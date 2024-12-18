@@ -8,8 +8,10 @@ variables:
   DOCKER_DRIVER: overlay2
   DOCKER_HOST: "tcp://docker:2375"
   DOCKER_TLS_CERTDIR: ""
+  # no certificates used
 
 
+# Using latest docker
 image: docker:latest
 services:
   - docker:dind
@@ -27,6 +29,10 @@ cache:
     - build
     - .gradle
 
+
+# gradle is running docker environment, load new containers in that container
+# for every stage, separate container, doing steps
+# compile java, then do tests, publish artifacts
 compile:
   image: gradle:8.11.0-jdk21
   stage: compile
@@ -45,9 +51,14 @@ test:
       junit: ./build/test-results/test/**/TEST-*.xml
 
 
-
+# build boot image : couple of ways to make container image
+# do it by hand with dockerfile,
+#boot build image supported by spring
+# uses builders that you can choose
 build:
   image: gradle:8.11.0-jdk21
   stage: build
   script:
     - gradle clean bootBuildImage
+
+# no nice github integration

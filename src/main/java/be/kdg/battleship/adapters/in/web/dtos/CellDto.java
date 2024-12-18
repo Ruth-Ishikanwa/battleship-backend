@@ -8,11 +8,12 @@ public class CellDto {
     private UUID id;
     private CoordinatesDto coordinates;
     private HitStatus hitStatus;
-
-    public CellDto(UUID id, CoordinatesDto coordinates, HitStatus hitStatus) {
+    private UUID shipId;
+    public CellDto(UUID id, CoordinatesDto coordinates, HitStatus hitStatus, UUID shipId) {
         this.id = id;
         this.coordinates = coordinates;
         this.hitStatus = hitStatus;
+        this.shipId = shipId;
     }
 
     public CellDto() {
@@ -41,5 +42,13 @@ public class CellDto {
 
     public void setCoordinates(CoordinatesDto coordinates) {
         this.coordinates = coordinates;
+    }
+
+    public UUID getShipId() {
+        return shipId;
+    }
+
+    public void setShipId(UUID shipId) {
+        this.shipId = shipId;
     }
 }

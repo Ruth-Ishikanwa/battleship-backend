@@ -63,19 +63,17 @@ public class Board {
 
     void placeShip(int xCoord, int yCoord, boolean vertical, Ship ship) {
         int shipLength = ship.getLength();
-        Cell[] shipCells = new Cell[ship.getLength()];
         for (int j = 0; j < shipLength; j++) {
             Cell cell = cells[yCoord][xCoord];
             cell.setOccupied();
-            cell.setShip(ship);
-            shipCells[j] = cell;
+            cell.setShipId(ship.getId());
             if (vertical) {
                 yCoord++;
             } else {
                 xCoord++;
             }
         }
-        ship.setCells(shipCells);
+
     }
 
     public int[] getStartingCoordinates(int shipLength, boolean vertical) {
@@ -138,6 +136,7 @@ public class Board {
     public Turn takeTurn(Turn turn){
         Cell cell = cells[turn.getAttackY()][turn.getAttackX()];
         cell.hit();
+        turn.setCell(cell);
         return turn;
     }
 

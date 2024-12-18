@@ -7,25 +7,24 @@ import jakarta.persistence.*;
 import java.util.UUID;
 
 @Entity
-@Table(catalog="battleship", name="cells")
+@Table(catalog = "battleship", name = "cells")
 public class CellJpaEntity {
 
     @Id
     private UUID id;
 
     @ManyToOne
-    @JoinColumn(name="board_id")
+    @JoinColumn(name = "board_id")
     private BoardJpaEntity board;
 
-    @Column(name="x_coordinate")
+    @Column(name = "x_coordinate")
     private int xCoord;
 
-    @Column(name="y_coordinate")
+    @Column(name = "y_coordinate")
     private int yCoord;
 
-    @ManyToOne
-    @JoinColumn(name="ship_id")
-    private ShipJpaEntity ship;
+    @Column(name = "ship_id")
+    private UUID shipId;
 
     @Enumerated(value = EnumType.STRING)
     private HitStatus hitStatus;
@@ -36,12 +35,12 @@ public class CellJpaEntity {
     public CellJpaEntity() {
     }
 
-    public CellJpaEntity(UUID id, BoardJpaEntity board, int xCoord, int yCoord, ShipJpaEntity ship, HitStatus hitStatus, OccupiedStatus occupiedStatus) {
+    public CellJpaEntity(UUID id, BoardJpaEntity board, int xCoord, int yCoord, UUID shipId, HitStatus hitStatus, OccupiedStatus occupiedStatus) {
         this.id = id;
         this.board = board;
         this.xCoord = xCoord;
         this.yCoord = yCoord;
-        this.ship = ship;
+        this.shipId = shipId;
         this.hitStatus = hitStatus;
         this.occupiedStatus = occupiedStatus;
     }
@@ -66,9 +65,6 @@ public class CellJpaEntity {
         return yCoord;
     }
 
-    public ShipJpaEntity getShip() {
-        return ship;
-    }
 
     public HitStatus getHitStatus() {
         return hitStatus;
@@ -80,5 +76,13 @@ public class CellJpaEntity {
 
     public OccupiedStatus getOccupiedStatus() {
         return occupiedStatus;
+    }
+
+    public UUID getShipId() {
+        return shipId;
+    }
+
+    public void setShipId(UUID shipId) {
+        this.shipId = shipId;
     }
 }

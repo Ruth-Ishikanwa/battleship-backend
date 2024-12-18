@@ -3,6 +3,7 @@ package be.kdg.battleship.adapters.in.web.dtos;
 import java.util.UUID;
 
 public class GameDto {
+    private UUID id;
     private UUID player1Id;
     private UUID player2Id;
     private UUID currentPlayerId;
@@ -10,7 +11,8 @@ public class GameDto {
     private PlayerBoardDto playerBoard;
     private boolean isOver;
 
-    public GameDto(UUID player1Id, UUID player2Id, UUID currentPlayerId, BoardDto opponentBoard, PlayerBoardDto playerBoard, boolean isOver) {
+    public GameDto(UUID id, UUID player1Id, UUID player2Id, UUID currentPlayerId, BoardDto opponentBoard, PlayerBoardDto playerBoard, boolean isOver) {
+        this.id = id;
         this.player1Id = player1Id;
         this.player2Id = player2Id;
         this.currentPlayerId = currentPlayerId;
@@ -68,5 +70,13 @@ public class GameDto {
 
     public void setOver(boolean over) {
         isOver = over;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
     }
 }

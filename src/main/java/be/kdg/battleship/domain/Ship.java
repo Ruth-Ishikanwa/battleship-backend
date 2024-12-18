@@ -1,15 +1,23 @@
 package be.kdg.battleship.domain;
 
+import be.kdg.battleship.core.DefaultCreateGameUseCase;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 
 public class Ship {
+    private static final Logger LOGGER = LoggerFactory.getLogger(Ship.class);
     private UUID id;
     private ShipType type;
     private ShipStatus status;
     private int numHits = 0;
     private Cell[] cells;
+
+
 
 
     public Ship(UUID id, ShipType type, ShipStatus status, int numHits) {
@@ -36,6 +44,7 @@ public class Ship {
     }
 
     public void hit() {
+        LOGGER.info("Ship is running hit");
         if (isSunk()){
             return;
         }
@@ -43,6 +52,8 @@ public class Ship {
         if (numHits == type.length) {
             sink();
         }
+        LOGGER.info("Ship state {}", this);
+
     }
 
     public void sink(){
@@ -52,8 +63,11 @@ public class Ship {
     @Override
     public String toString() {
         return "Ship{" +
-                "type=" + type +
-                ", shipStatus=" + status +
+                "id=" + id +
+                ", type=" + type +
+                ", status=" + status +
+                ", numHits=" + numHits +
+                ", cells=" + Arrays.toString(cells) +
                 '}';
     }
 

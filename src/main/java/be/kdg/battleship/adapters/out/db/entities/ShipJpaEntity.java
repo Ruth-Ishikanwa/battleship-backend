@@ -78,4 +78,15 @@ public class ShipJpaEntity {
 
     public ShipJpaEntity() {
     }
+
+    @Override
+    public String toString() {
+        return "ShipJpaEntity{" +
+                "id=" + id +
+                ", board=" + board +
+                ", type=" + type +
+                ", shipStatus=" + shipStatus +
+                ", numHits=" + numHits +
+                '}';
+    }
 }

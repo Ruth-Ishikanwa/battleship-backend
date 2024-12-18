@@ -2,6 +2,9 @@ plugins {
     id 'java'
     id 'org.springframework.boot' version '3.3.5'
     id 'io.spring.dependency-management' version '1.1.6'
+    id "com.gorylenko.gradle-git-properties" version "2.4.1"
+    id("org.owasp.dependencycheck") version "8.4.2"
+
 }
 
 group = 'be.kdg.battleship-backend'
@@ -23,6 +26,44 @@ repositories {
     mavenCentral()
 }
 
+gitProperties {
+    extProperty = 'gitProps' // git properties will be put in a map at project.ext.gitProps
+
+}
+generateGitProperties.outputs.upToDateWhen { false } // make sure the generateGitProperties task always executes (even when git.properties is not changed)
+
+// makes env variable in gralde that gets SHA (shortened) commit id, dependency check
+// even if you're not doing templates, can do owasp plugin to generate vulnerabilities
+
+task printGitProperties(dependsOn: 'generateGitProperties') { // make sure generateGitProperties task to execute before accessing generated properties
+    doLast {
+        println "git.commit.id.abbrev=" + project.ext.gitProps['git.commit.id.abbrev']
+    }
+}
+
+
+
+
+
+
+springBoot {
+    buildInfo()
+}
+
+dependencyCheck {
+    suppressionFile = rootProject.file('suppression.xml')
+    analyzers {
+        assemblyEnabled = false
+    }
+    formats = [ "HTML", "XML" ]
+}
+
+
+ext {
+    set('springCloudAzureVersion', "5.7.0")
+}
+
+
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-amqp'
     implementation 'org.springframework.boot:spring-boot-starter-web'
@@ -38,8 +79,54 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
     implementation 'org.springframework.boot:spring-boot-starter-security:3.3.4'
 
+    //Spring cloud AZURE
+    implementation 'com.azure.spring:spring-cloud-azure-starter-actuator'
+    implementation 'com.azure.spring:spring-cloud-azure-starter-keyvault'
+    implementation 'com.azure.spring:spring-cloud-azure-starter'
+
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
 }
+
+
+dependencyManagement {
+    imports {
+        mavenBom "com.azure.spring:spring-cloud-azure-dependencies:${springCloudAzureVersion}"
+    }
+}
+
+
+// included in plugins
+// get task in build gradle
+// specify builder
+// jammy is small
+// need azure/docker registry
+// say "build artifcats, latest, specific tag"
+// always publish it, and these are login credentials
+
+bootBuildImage {
+    builder = "paketobuildpacks/builder-jammy-base:latest"
+    imageName = "acrkdgworkshop.azurecr.io/battleship-backend"
+    tags = ["acrkdgworkshop.azurecr.io/battleship-backend:${-> project.ext.gitProps['git.commit.id.abbrev']}"]
+    publish = true
+    docker {
+        publishRegistry {
+            username =  System.getenv("IMAGE_USERNAME")
+            password = System.getenv("IMAGE_PASSWORD")
+        }
+    }
+}
+
+
+// boot build image depends on the git properties
+bootBuildImage.dependsOn generateGitProperties
+
+
+tasks.build.dependsOn bootBuildImage
 
 tasks.named('test') {
     useJUnitPlatform()
 }
+
