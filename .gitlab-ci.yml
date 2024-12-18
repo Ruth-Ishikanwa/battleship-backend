@@ -59,6 +59,6 @@ build:
   image: gradle:8.11.0-jdk21
   stage: build
   script:
-    - gradle clean bootBuildImage
+    - gradle clean bootBuildImage --debug
 
 # no nice github integration
