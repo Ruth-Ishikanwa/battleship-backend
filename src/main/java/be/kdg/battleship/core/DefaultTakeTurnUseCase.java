@@ -26,7 +26,6 @@ public class DefaultTakeTurnUseCase implements TakeTurnUseCase {
     private final GameLoadPort gameLoadPort;
     private final ShipUpdatePort shipUpdatePort;
     private final ShipLoadPort shipLoadPort;
-
     private final List<GameUpdatePort> gameUpdatePorts;
 
     public DefaultTakeTurnUseCase(GameLoadPort gameLoadPort, ShipUpdatePort shipUpdatePort, ShipLoadPort shipLoadPort, List<GameUpdatePort> gameUpdatePorts) {
