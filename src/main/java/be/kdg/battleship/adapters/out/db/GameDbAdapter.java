@@ -12,11 +12,13 @@ import be.kdg.battleship.domain.Ship;
 import be.kdg.battleship.ports.out.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.util.*;
 
 @Repository
+@Profile("!test")
 public class GameDbAdapter implements GameCreatedPort, GameLoadPort, GameUpdatePort, ShipUpdatePort, ShipLoadPort, CellLoadPort {
     private static final Logger LOGGER = LoggerFactory.getLogger(GameDbAdapter.class);
 
