@@ -53,7 +53,7 @@ dependencyCheck {
 
 
 ext {
-    set('springCloudAzureVersion', "5.7.0")
+    set('springCloudAzureVersion', "5.19.0")
 }
 
 dependencies {
@@ -104,7 +104,6 @@ bootBuildImage {
             password = System.getenv("IMAGE_PASSWORD")
         }
     }
-
 }
 
 bootBuildImage.dependsOn generateGitProperties
