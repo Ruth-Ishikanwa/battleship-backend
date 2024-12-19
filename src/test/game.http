@@ -29,10 +29,10 @@ Authorization: Bearer {{access_token}}
 
 ### Play turn
 
-PATCH http://localhost:8092/api/games/b5e26938-7d4f-445d-8c61-a3335b1d100a/opponent-board
+PATCH https://battleship-backend-containerapp.kindmoss-c3808d7b.westeurope.azurecontainerapps.io/api/games/b5e26938-7d4f-445d-8c61-a3335b1d100a/opponent-board
 Accept: application/json
 Content-Type: application/json
-Authorization: Bearer {{access_token}}
+
 
 {
   "attackX": 1,
