@@ -8,14 +8,23 @@ public class Cell {
     private int yCoordinate;
     private HitStatus hitStatus;
     private OccupiedStatus occupiedStatus;
-    private Ship ship;
+    private UUID shipId;
 
-    public Cell(UUID id, HitStatus hitStatus, OccupiedStatus occupiedStatus, int x, int y) {
+    public UUID getShipId() {
+        return shipId;
+    }
+
+    public void setShipId(UUID shipId) {
+        this.shipId = shipId;
+    }
+
+    public Cell(UUID id, int xCoordinate, int yCoordinate, HitStatus hitStatus, OccupiedStatus occupiedStatus, UUID shipId) {
         this.id = id;
+        this.xCoordinate = xCoordinate;
+        this.yCoordinate = yCoordinate;
         this.hitStatus = hitStatus;
         this.occupiedStatus = occupiedStatus;
-        this.xCoordinate = x;
-        this.yCoordinate = y;
+        this.shipId = shipId;
     }
 
     public Cell(int x, int y) {
@@ -34,9 +43,7 @@ public class Cell {
         this.occupiedStatus = OccupiedStatus.OCCUPIED;
     }
 
-    public void setShip(Ship ship) {
-        this.ship = ship;
-    }
+
 
 
     private boolean wasAttacked() {
@@ -51,7 +58,6 @@ public class Cell {
         }
         else if (isOccupied()){
             this.hitStatus = HitStatus.HIT;
-            ship.hit();
         } else {
             this.hitStatus = HitStatus.MISS;
         }
@@ -82,9 +88,7 @@ public class Cell {
         this.occupiedStatus = occupiedStatus;
     }
 
-    public Ship getShip() {
-        return ship;
-    }
+
 
     public char getChar() {
         switch (hitStatus){

@@ -31,6 +31,11 @@ public class Game {
         this.startDateTime = startDateTime;
     }
 
+    public Board getOpponentBoard(UUID playerId){
+        UUID opponentId = player1Id.equals(playerId) ? player2Id : player1Id;
+        return boards.get(opponentId);
+    }
+
     public boolean hasPlayer(UUID playerId) {
         return playerId.equals(playerId) || player2Id.equals(playerId);
     }
@@ -50,8 +55,8 @@ public class Game {
     }
 
     public Turn takeTurn( int attackX, int attackY){
-        UUID enemyPlayer = currentPlayerId.equals(player1Id) ? player2Id : player1Id;
-        Board board = boards.get(enemyPlayer);
+        UUID opponent = currentPlayerId.equals(player1Id) ? player2Id : player1Id;
+        Board board = boards.get(opponent);
         Turn turn = new Turn(currentPlayerId, attackX, attackY);
         board.takeTurn(turn);
         switchTurn();

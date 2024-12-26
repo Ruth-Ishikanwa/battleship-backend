@@ -9,6 +9,7 @@ public class Turn {
     private int attackX;
     private int attackY;
     private LocalDateTime dateTime;
+    private Cell cell;
 
     public Turn(UUID playerId, int attackX, int attackY) {
         this.id= UUID.randomUUID();
@@ -44,5 +45,17 @@ public class Turn {
 
     public LocalDateTime getDateTime() {
         return dateTime;
+    }
+
+    public Cell getCell() {
+        return cell;
+    }
+
+    public void setCell(Cell cell) {
+        this.cell = cell;
+    }
+
+    public UUID getAttackedShipId(){
+        return cell.getShipId();
     }
 }

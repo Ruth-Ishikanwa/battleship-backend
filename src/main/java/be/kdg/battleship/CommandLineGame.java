@@ -44,7 +44,7 @@ public class CommandLineGame {
 
                 // Validate that the inputs are between 0 and 9
                 if (xCoord >= 0 && xCoord <= 9 && yCoord >= 0 && yCoord <= 9) {
-                    board.takeTurn(new Turn(UUID.randomUUID(),xCoord, yCoord));
+//                    board.takeTurn(new Turn(UUID.randomUUID(),xCoord, yCoord));
                     System.out.println();
                     board.showBoard();
                 } else {

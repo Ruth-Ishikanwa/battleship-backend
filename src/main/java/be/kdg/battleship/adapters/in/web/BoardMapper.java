@@ -16,9 +16,11 @@ public class BoardMapper {
             for (int x = 0; x < cells[y].length; x++) {
                 Cell cell = cells[y][x];
                 cellList.add(new CellDto(
-                        cell.getId(),
-                        new CoordinatesDto(x, y),
-                        cell.getHitStatus())
+                                cell.getId(),
+                                new CoordinatesDto(x, y),
+                                cell.getHitStatus(),
+                                cell.getShipId()
+                        )
                 );
             }
         }
@@ -38,7 +40,8 @@ public class BoardMapper {
                 cellList.add(new CellDto(
                                 cell.getId(),
                                 new CoordinatesDto(x, y),
-                                cell.getHitStatus()
+                                cell.getHitStatus(),
+                                cell.getShipId()
                         )
                 );
             }
@@ -53,12 +56,7 @@ public class BoardMapper {
                                         ship.getId(),
                                         ship.getType(),
                                         ship.getStatus(),
-                                        ship.getNumHits(),
-                                        Arrays.stream(ship.getCells())
-                                                .map(cell -> new CoordinatesDto(
-                                                        cell.getxCoordinate(),
-                                                        cell.getyCoordinate()
-                                                )).toList()
+                                        ship.getNumHits()
                                 )
                         )
                         .toList()

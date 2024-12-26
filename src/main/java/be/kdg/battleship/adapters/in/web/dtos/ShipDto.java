@@ -13,12 +13,12 @@ public class ShipDto {
     private int numHits;
     private List<CoordinatesDto> coordinates;
 
-    public ShipDto(UUID id, ShipType type, ShipStatus status, int numHits, List<CoordinatesDto> coordinates) {
+    public ShipDto(UUID id, ShipType type, ShipStatus status, int numHits) {
         this.id = id;
         this.type = type;
         this.status = status;
         this.numHits = numHits;
-        this.coordinates = coordinates;
+
     }
 
     public ShipDto() {
@@ -54,5 +54,13 @@ public class ShipDto {
 
     public void setCoordinates(List<CoordinatesDto> coordinates) {
         this.coordinates = coordinates;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
     }
 }

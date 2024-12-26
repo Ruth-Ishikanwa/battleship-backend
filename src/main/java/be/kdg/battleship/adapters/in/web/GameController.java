@@ -1,16 +1,11 @@
 package be.kdg.battleship.adapters.in.web;
 
-import be.kdg.battleship.adapters.in.amqp.CreateNewGameListener;
 import be.kdg.battleship.adapters.in.web.dtos.BoardDto;
 import be.kdg.battleship.adapters.in.web.dtos.GameDto;
 
-import be.kdg.battleship.adapters.in.web.dtos.PlayerBoardDto;
 import be.kdg.battleship.adapters.in.web.dtos.TurnDto;
 import be.kdg.battleship.domain.Game;
-import be.kdg.battleship.ports.in.SeeGameStatusCommand;
-import be.kdg.battleship.ports.in.SeeGameStatusUseCase;
-import be.kdg.battleship.ports.in.TakeTurnCommand;
-import be.kdg.battleship.ports.in.TakeTurnUseCase;
+import be.kdg.battleship.ports.in.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -20,6 +15,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -28,11 +24,37 @@ public class GameController {
     private static final Logger LOGGER = LoggerFactory.getLogger(GameController.class);
     private final TakeTurnUseCase takeTurnUseCase;
     private final SeeGameStatusUseCase seeGameStatusUseCase;
+    private final SeeAvailableGamesUseCase seeAvailableGamesUseCase;
 
-    public GameController(TakeTurnUseCase takeTurnUseCase, SeeGameStatusUseCase seeGameStatusUseCase) {
+    public GameController(TakeTurnUseCase takeTurnUseCase, SeeGameStatusUseCase seeGameStatusUseCase, SeeAvailableGamesUseCase seeAvailableGamesUseCase) {
         this.takeTurnUseCase = takeTurnUseCase;
         this.seeGameStatusUseCase = seeGameStatusUseCase;
+        this.seeAvailableGamesUseCase = seeAvailableGamesUseCase;
     }
+
+    @GetMapping()
+    @PreAuthorize("hasAuthority('player')")
+    public ResponseEntity<List<GameDto>> getOpenGames(
+            @AuthenticationPrincipal Jwt token) {
+        UUID userId = UUID.fromString((String) token.getClaims().get("sub"));
+        List<Game> gameList = seeAvailableGamesUseCase.getAvailableGames(new SeeAvailableGamesCommand(userId));
+        return new ResponseEntity<>(gameList.stream().map(game -> {
+                    UUID opponentId = game.getPlayer1Id().equals(userId) ? game.getPlayer2Id() : game.getPlayer1Id();
+                    return new GameDto(
+                            game.getId(),
+                            game.getPlayer1Id(),
+                            game.getPlayer2Id(),
+                            game.getCurrentPlayerId(),
+                            BoardMapper.boardToOpponentBoardDto(game.getBoards().get(opponentId)),
+                            BoardMapper.boardToPlayerBoard(game.getBoards().get(userId)),
+                            game.isOver());
+                }
+        ).toList(),
+                HttpStatus.OK);
+
+
+    }
+
 
     @GetMapping("/{gameId}")
     @PreAuthorize("hasAuthority('player')")
@@ -42,7 +64,9 @@ public class GameController {
         Game game = seeGameStatusUseCase.seeGameStatus(new SeeGameStatusCommand(gameId, userId));
         UUID opponentId = userId.equals(game.getPlayer1Id()) ? game.getPlayer2Id() : game.getPlayer1Id();
         return new ResponseEntity<>(
-                new GameDto(game.getPlayer1Id(),
+                new GameDto(
+                        game.getId(),
+                        game.getPlayer1Id(),
                         game.getPlayer2Id(),
                         game.getCurrentPlayerId(),
                         BoardMapper.boardToOpponentBoardDto(game.getBoards().get(opponentId)),
