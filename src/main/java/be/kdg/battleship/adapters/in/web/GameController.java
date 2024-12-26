@@ -1,10 +1,8 @@
 package be.kdg.battleship.adapters.in.web;
 
-import be.kdg.battleship.adapters.in.amqp.CreateNewGameListener;
 import be.kdg.battleship.adapters.in.web.dtos.BoardDto;
 import be.kdg.battleship.adapters.in.web.dtos.GameDto;
 
-import be.kdg.battleship.adapters.in.web.dtos.PlayerBoardDto;
 import be.kdg.battleship.adapters.in.web.dtos.TurnDto;
 import be.kdg.battleship.domain.Game;
 import be.kdg.battleship.ports.in.*;

@@ -11,16 +11,16 @@ import java.util.List;
 import static be.kdg.battleship.core.TestValues.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class DefaultCreateGameUseCaseStubbingTest {
+class DefaultCreateMatchUseCaseStubbingTest {
     private  List<GameCreatedPort> gameCreatedPortList;
     private  GameLoadPort gameLoadPort;
-    private DefaultCreateGameUseCase sut;
+    private DefaultCreateMatchUseCase sut;
 
     @BeforeEach
     void setup() {
         gameLoadPort = new NewGameLoadPortStub();
         gameCreatedPortList = List.of(new GameCreatedStub());
-        sut = new DefaultCreateGameUseCase(gameCreatedPortList, gameLoadPort);
+        sut = new DefaultCreateMatchUseCase(gameCreatedPortList, gameLoadPort);
     }
 
     @Test

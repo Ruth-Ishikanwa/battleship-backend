@@ -4,7 +4,6 @@ import be.kdg.battleship.adapters.out.db.entities.BoardJpaEntity;
 import be.kdg.battleship.adapters.out.db.entities.CellJpaEntity;
 import be.kdg.battleship.adapters.out.db.entities.GameJpaEntity;
 import be.kdg.battleship.adapters.out.db.entities.ShipJpaEntity;
-import be.kdg.battleship.core.DefaultCreateGameUseCase;
 import be.kdg.battleship.domain.Board;
 import be.kdg.battleship.domain.Cell;
 import be.kdg.battleship.domain.Game;

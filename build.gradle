@@ -27,7 +27,6 @@ repositories {
 
 gitProperties {
     extProperty = 'gitProps' // git properties will be put in a map at project.ext.gitProps
-
 }
 generateGitProperties.outputs.upToDateWhen { false } // make sure the generateGitProperties task always executes (even when git.properties is not changed)
 
