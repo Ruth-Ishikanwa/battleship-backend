@@ -214,6 +214,7 @@ public class GameDbAdapter implements GameCreatedPort, GameLoadPort, GameUpdateP
 
     @Override
     public List<Game> loadAvailableGames(UUID userId) {
+        LOGGER.info("GameDbAdapter is running loadAvailableGames");
         List<GameJpaEntity> gameJpaEntities = gameRepository.findAllByPlayer1IdEqualsOrPlayer2IdEquals(userId, userId);
         return gameJpaEntities.stream().map(this::mapGameJpaEntityToGame).toList();
     }

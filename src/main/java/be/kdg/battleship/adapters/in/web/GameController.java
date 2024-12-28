@@ -36,6 +36,7 @@ public class GameController {
     @PreAuthorize("hasAuthority('player')")
     public ResponseEntity<List<GameDto>> getOpenGames(
             @AuthenticationPrincipal Jwt token) {
+        LOGGER.info("GameController is running getOpenGames");
         UUID userId = UUID.fromString((String) token.getClaims().get("sub"));
         List<Game> gameList = seeAvailableGamesUseCase.getAvailableGames(new SeeAvailableGamesCommand(userId));
         return new ResponseEntity<>(gameList.stream().map(game -> {
@@ -47,7 +48,9 @@ public class GameController {
                             game.getCurrentPlayerId(),
                             BoardMapper.boardToOpponentBoardDto(game.getBoards().get(opponentId)),
                             BoardMapper.boardToPlayerBoard(game.getBoards().get(userId)),
-                            game.isOver());
+                            game.isOver(),
+                            game.getStartDateTime()
+                    );
                 }
         ).toList(),
                 HttpStatus.OK);
@@ -71,7 +74,9 @@ public class GameController {
                         game.getCurrentPlayerId(),
                         BoardMapper.boardToOpponentBoardDto(game.getBoards().get(opponentId)),
                         BoardMapper.boardToPlayerBoard(game.getBoards().get(userId)),
-                        game.isOver()),
+                        game.isOver(),
+                        game.getStartDateTime()
+                ),
                 HttpStatus.OK);
     }
 

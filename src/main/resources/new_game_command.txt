@@ -11,3 +11,18 @@
   }' http://localhost:15672/api/exchanges/%2F/games_topic_exchange/publish
 
 
+curl -s -u nrdtzoua:C5L7aGqUGAGSNURAcAkk8gn71A-vuWS6 -H "Accept: application/json" -H "Content-Type:application/json" -X POST -d'{
+     "vhost": "/nrdtzoua",
+     "name": "games_topic_exchange",
+"properties": {},
+"routing_key": "game.battleship.start",
+ "delivery_mode": "1",
+ "payload": "{\"player1Id\":\"fff2deb7-7bf2-43d5-8897-4ddd8edc6ab1\",\"player2Id\":\"e12bb6fd-8e23-40fd-95cc-f318abf3c38c\",\"matchId\":\"b5e26938-7d4f-445d-8c61-a3335b1d100a\"}",
+ "headers": {},
+  "props": {},
+ "payload_encoding": "string"
+  }' ostrich.lmq.cloudamqp.com/nrdtzoua/api/exchanges/%2F/games_topic_exchange/publish
+
+
+curl -XPOST -d'{"properties":{},"routing_key":"game.battleship.start","payload":"{\"player1Id\":\"fff2deb7-7bf2-43d5-8897-4ddd8edc6ab1\",\"player2Id\":\"e12bb6fd-8e23-40fd-95cc-f318abf3c38c\",\"matchId\":\"b5e26938-7d4f-445d-8c61-a3335b1d100a\"}","payload_encoding":"string"}' https://nrdtzoua:C5L7aGqUGAGSNURAcAkk8gn71A-vuWS6@ostrich.lmq.cloudamqp.com/api/exchanges/nrdtzoua/games_topic_exchange/publish
+

@@ -1,5 +1,8 @@
 package be.kdg.battleship.adapters.in.web.dtos;
 
+import org.springframework.cglib.core.Local;
+
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class GameDto {
@@ -10,8 +13,9 @@ public class GameDto {
     private BoardDto opponentBoard;
     private PlayerBoardDto playerBoard;
     private boolean isOver;
+    private LocalDateTime startDateTime;
 
-    public GameDto(UUID id, UUID player1Id, UUID player2Id, UUID currentPlayerId, BoardDto opponentBoard, PlayerBoardDto playerBoard, boolean isOver) {
+    public GameDto(UUID id, UUID player1Id, UUID player2Id, UUID currentPlayerId, BoardDto opponentBoard, PlayerBoardDto playerBoard, boolean isOver, LocalDateTime startDateTime) {
         this.id = id;
         this.player1Id = player1Id;
         this.player2Id = player2Id;
@@ -19,6 +23,7 @@ public class GameDto {
         this.opponentBoard = opponentBoard;
         this.playerBoard = playerBoard;
         this.isOver = isOver;
+        this.startDateTime = startDateTime;
     }
 
     public GameDto() {
@@ -78,5 +83,13 @@ public class GameDto {
 
     public void setId(UUID id) {
         this.id = id;
+    }
+
+    public LocalDateTime getStartDateTime() {
+        return startDateTime;
+    }
+
+    public void setStartDateTime(LocalDateTime startDateTime) {
+        this.startDateTime = startDateTime;
     }
 }
