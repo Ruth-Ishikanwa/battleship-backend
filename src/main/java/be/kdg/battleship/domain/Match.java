@@ -3,7 +3,7 @@ package be.kdg.battleship.domain;
 import java.time.LocalDateTime;
 import java.util.*;
 
-public class Game {
+public class Match {
 
     private UUID id;
     private UUID player1Id;
@@ -13,7 +13,7 @@ public class Game {
     private LocalDateTime startDateTime;
 
 
-    public Game(UUID id, UUID player1Id, UUID player2Id) {
+    public Match(UUID id, UUID player1Id, UUID player2Id) {
         this.id = id;
         this.player1Id = player1Id;
         this.currentPlayerId = player1Id;
@@ -22,7 +22,7 @@ public class Game {
         createBoards();
     }
 
-    public Game(UUID id, UUID player1Id, UUID player2Id, Map<UUID, Board> boards, UUID currentPlayerId, LocalDateTime startDateTime) {
+    public Match(UUID id, UUID player1Id, UUID player2Id, Map<UUID, Board> boards, UUID currentPlayerId, LocalDateTime startDateTime) {
         this.id = id;
         this.player1Id = player1Id;
         this.player2Id = player2Id;
@@ -58,7 +58,10 @@ public class Game {
         UUID opponent = currentPlayerId.equals(player1Id) ? player2Id : player1Id;
         Board board = boards.get(opponent);
         Turn turn = new Turn(currentPlayerId, attackX, attackY);
-        board.takeTurn(turn);
+        turn = board.takeTurn(turn);
+        Turn finalTurn = turn;
+        Optional<Ship> shipOptional = board.getShips().stream().filter(s -> s.getId().equals(finalTurn.getAttackedShipId())).findAny();
+        shipOptional.ifPresent(Ship::hit);
         switchTurn();
         return turn;
     }
@@ -123,7 +126,7 @@ public class Game {
 
     @Override
     public String toString() {
-        return "Game{" +
+        return "Match{" +
                 "id=" + id +
                 ", player1Id=" + player1Id +
                 ", player2Id=" + player2Id +
@@ -131,4 +134,6 @@ public class Game {
                 ", startDateTime=" + startDateTime +
                 '}';
     }
+
+
 }

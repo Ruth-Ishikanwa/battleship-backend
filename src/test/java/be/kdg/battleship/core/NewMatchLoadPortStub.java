@@ -1,21 +1,21 @@
 package be.kdg.battleship.core;
 
-import be.kdg.battleship.domain.Game;
-import be.kdg.battleship.ports.out.GameLoadPort;
+import be.kdg.battleship.domain.Match;
+import be.kdg.battleship.ports.out.MatchLoadPort;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 // Returns nothing to test creation of new game
-public class NewGameLoadPortStub implements GameLoadPort {
+public class NewMatchLoadPortStub implements MatchLoadPort {
     @Override
-    public Optional<Game> loadGame(UUID id) {
+    public Optional<Match> loadGame(UUID id) {
         return Optional.empty();
     }
 
     @Override
-    public List<Game> loadAvailableGames(UUID userId) {
+    public List<Match> loadAvailableGames(UUID userId) {
         return List.of();
     }
 }

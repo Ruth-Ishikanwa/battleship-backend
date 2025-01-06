@@ -1,7 +1,7 @@
 package be.kdg.battleship.ports.in;
 
-import be.kdg.battleship.domain.Game;
+import be.kdg.battleship.domain.Match;
 
 public interface CreateMatchUseCase {
-    public Game createGame(StartGameCommand command);
+    public Match createGame(StartGameCommand command);
 }

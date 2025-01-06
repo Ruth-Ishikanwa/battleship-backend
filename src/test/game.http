@@ -12,24 +12,24 @@ scope = openid
     client.global.set("access_token", response.body.access_token)
 %}
 
-### See game status
+### See match status
 
-GET http://localhost:8092/api/games/b5e26938-7d4f-445d-8c61-a3335b1d100a
+GET http://localhost:8092/api/matches/b5e26938-7d4f-445d-8c61-a3335b1d100a
 Accept: application/json
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 
-### See games
+### See matches
 
-GET http://localhost:8092/api/games
+GET http://localhost:8092/api/matches
 Accept: application/json
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ### Play turn
 
-PATCH https://battleship-backend-containerapp.kindmoss-c3808d7b.westeurope.azurecontainerapps.io/api/games/b5e26938-7d4f-445d-8c61-a3335b1d100a/opponent-board
+PATCH https://battleship-backend-containerapp.kindmoss-c3808d7b.westeurope.azurecontainerapps.io/api/matches/b5e26938-7d4f-445d-8c61-a3335b1d100a/opponent-board
 Accept: application/json
 Content-Type: application/json
 
@@ -41,7 +41,7 @@ Content-Type: application/json
 
 ### Play turn - not player's turn - should fail
 
-PATCH http://localhost:8092/api/games/b5e26938-7d4f-445d-8c61-a3335b1d100a/opponent-board
+PATCH http://localhost:8092/api/matches/b5e26938-7d4f-445d-8c61-a3335b1d100a/opponent-board
 Accept: application/json
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
