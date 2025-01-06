@@ -60,6 +60,7 @@ build:
   stage: build
   script:
     - gradle clean bootBuildImage --stacktrace
-
+  only:
+    - main
 
 # no nice github integration

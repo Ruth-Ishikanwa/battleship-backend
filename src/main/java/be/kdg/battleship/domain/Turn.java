@@ -10,6 +10,7 @@ public class Turn {
     private int attackY;
     private LocalDateTime dateTime;
     private Cell cell;
+    private int pointsEarned;
 
     public Turn(UUID playerId, int attackX, int attackY) {
         this.id= UUID.randomUUID();
@@ -17,6 +18,7 @@ public class Turn {
         this.attackX = attackX;
         this.attackY = attackY;
         this.dateTime = LocalDateTime.now();
+        this.pointsEarned = 0;
     }
 
     public Turn(UUID id, UUID playerId, int attackX, int attackY, LocalDateTime dateTime) {
@@ -57,5 +59,17 @@ public class Turn {
 
     public UUID getAttackedShipId(){
         return cell.getShipId();
+    }
+
+    public void incrementPointsEarned(){
+        this.pointsEarned++;
+    }
+
+    public int getPointsEarned() {
+        return pointsEarned;
+    }
+
+    public void setPointsEarned(int pointsEarned) {
+        this.pointsEarned = pointsEarned;
     }
 }

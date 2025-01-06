@@ -1,8 +1,8 @@
 package be.kdg.battleship.core;
 
 import be.kdg.battleship.ports.in.StartGameCommand;
-import be.kdg.battleship.ports.out.GameCreatedPort;
-import be.kdg.battleship.ports.out.GameLoadPort;
+import be.kdg.battleship.ports.out.MatchCreatedPort;
+import be.kdg.battleship.ports.out.MatchLoadPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -12,21 +12,21 @@ import static be.kdg.battleship.core.TestValues.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class DefaultCreateMatchUseCaseStubbingTest {
-    private  List<GameCreatedPort> gameCreatedPortList;
-    private  GameLoadPort gameLoadPort;
+    private  List<MatchCreatedPort> matchCreatedPortList;
+    private MatchLoadPort matchLoadPort;
     private DefaultCreateMatchUseCase sut;
 
     @BeforeEach
     void setup() {
-        gameLoadPort = new NewGameLoadPortStub();
-        gameCreatedPortList = List.of(new GameCreatedStub());
-        sut = new DefaultCreateMatchUseCase(gameCreatedPortList, gameLoadPort);
+        matchLoadPort = new NewMatchLoadPortStub();
+        matchCreatedPortList = List.of(new MatchCreatedStub());
+        sut = new DefaultCreateMatchUseCase(matchCreatedPortList, matchLoadPort);
     }
 
     @Test
     void newGameShouldBeCreated() {
         sut.createGame(new StartGameCommand(PLAYER1_ID, PLAYER2_ID, MATCH_ID));
-        GameCreatedStub gameCreatedStub = (GameCreatedStub) gameCreatedPortList.getFirst();
+        MatchCreatedStub gameCreatedStub = (MatchCreatedStub) matchCreatedPortList.getFirst();
 
         assertEquals(PLAYER1_ID, gameCreatedStub.getGame().getPlayer1Id() );
         assertEquals(PLAYER2_ID, gameCreatedStub.getGame().getPlayer2Id());

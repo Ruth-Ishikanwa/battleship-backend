@@ -1,12 +1,11 @@
 package be.kdg.battleship.ports.in;
 
-import be.kdg.battleship.domain.Game;
+import be.kdg.battleship.domain.Match;
 
 import java.util.List;
-import java.util.UUID;
 
 public interface SeeAvailableGamesUseCase {
 
 
-    List<Game> getAvailableGames(SeeAvailableGamesCommand command);
+    List<Match> getAvailableGames(SeeAvailableGamesCommand command);
 }
