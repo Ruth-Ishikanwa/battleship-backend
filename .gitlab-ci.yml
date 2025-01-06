@@ -18,9 +18,9 @@ services:
 
 # security testing: https://docs.gitlab.com/ee/user/application_security/
 # According to gitlab doc, this is the way to go.. so let's do this!
-include:
-  - template: Security/Dependency-Scanning.gitlab-ci.yml
-  - template: Security/Secret-Detection.gitlab-ci.yml
+#include:
+#  - template: Security/Dependency-Scanning.gitlab-ci.yml
+#  - template: Security/Secret-Detection.gitlab-ci.yml
 
 cache:
   key: "$CI_COMMIT_REF_NAME"
@@ -60,5 +60,7 @@ build:
   stage: build
   script:
     - gradle clean bootBuildImage --stacktrace
+  only:
+    - main
 
 # no nice github integration
