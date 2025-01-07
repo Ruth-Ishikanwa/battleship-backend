@@ -46,7 +46,7 @@ public class Match {
         boards.put(player2Id, player2Board);
     }
 
-    private void switchTurn(){
+    private void switchCurrentPlayer(){
         this.currentPlayerId = (this.currentPlayerId.equals(player1Id) ? player2Id : player1Id);
     }
 
@@ -57,12 +57,12 @@ public class Match {
     public Turn takeTurn( int attackX, int attackY){
         UUID opponent = currentPlayerId.equals(player1Id) ? player2Id : player1Id;
         Board board = boards.get(opponent);
-        Turn turn = new Turn(currentPlayerId, attackX, attackY);
+        Turn turn = new Turn(currentPlayerId, attackX, attackY, this);
         turn = board.takeTurn(turn);
         Turn finalTurn = turn;
         Optional<Ship> shipOptional = board.getShips().stream().filter(s -> s.getId().equals(finalTurn.getAttackedShipId())).findAny();
         shipOptional.ifPresent(Ship::hit);
-        switchTurn();
+        switchCurrentPlayer();
         return turn;
     }
 
@@ -124,6 +124,10 @@ public class Match {
         this.startDateTime = startDateTime;
     }
 
+
+    public Board getBoardByPlayerId(UUID playerId){
+        return boards.get(playerId);
+    }
     @Override
     public String toString() {
         return "Match{" +

@@ -121,6 +121,10 @@ public class Cell {
         this.yCoordinate = yCoordinate;
     }
 
+    public boolean isHit() {
+        return this.hitStatus.equals(HitStatus.HIT);
+    }
+
     @Override
     public String toString() {
         return "Cell{" +

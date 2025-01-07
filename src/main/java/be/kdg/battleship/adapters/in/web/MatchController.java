@@ -55,8 +55,6 @@ public class MatchController {
                 }
         ).toList(),
                 HttpStatus.OK);
-
-
     }
 
 

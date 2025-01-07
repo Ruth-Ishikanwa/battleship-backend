@@ -14,9 +14,9 @@ public class Board {
         this.id = UUID.randomUUID();
         this.boardLength = boardLength;
         this.cells = new Cell[boardLength][boardLength];
-//        ships.add(new Ship(ShipType.CARRIER));
-//        ships.add(new Ship(ShipType.BATTLESHIP));
-//        ships.add(new Ship(ShipType.CRUISER));
+        ships.add(new Ship(ShipType.CARRIER));
+        ships.add(new Ship(ShipType.BATTLESHIP));
+        ships.add(new Ship(ShipType.CRUISER));
         ships.add(new Ship(ShipType.DESTROYER));
         initializeCells();
         randomizeShips();
@@ -61,12 +61,14 @@ public class Board {
     }
 
 
-    void placeShip(int xCoord, int yCoord, boolean vertical, Ship ship) {
+    public void placeShip(int xCoord, int yCoord, boolean vertical, Ship ship) {
         int shipLength = ship.getLength();
         for (int j = 0; j < shipLength; j++) {
+
             Cell cell = cells[yCoord][xCoord];
             cell.setOccupied();
             cell.setShipId(ship.getId());
+            System.out.println(cell);
             if (vertical) {
                 yCoord++;
             } else {

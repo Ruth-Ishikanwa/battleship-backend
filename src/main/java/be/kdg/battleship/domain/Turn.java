@@ -11,22 +11,31 @@ public class Turn {
     private LocalDateTime dateTime;
     private Cell cell;
     private int pointsEarned;
+    private Match match;
 
-    public Turn(UUID playerId, int attackX, int attackY) {
+    public Turn(UUID playerId, LocalDateTime dateTime, int pointsEarned) {
+        this.playerId = playerId;
+        this.dateTime = dateTime;
+        this.pointsEarned = pointsEarned;
+    }
+
+    public Turn(UUID playerId, int attackX, int attackY, Match match) {
         this.id= UUID.randomUUID();
         this.playerId = playerId;
         this.attackX = attackX;
         this.attackY = attackY;
         this.dateTime = LocalDateTime.now();
         this.pointsEarned = 0;
+        this.match = match;
     }
 
-    public Turn(UUID id, UUID playerId, int attackX, int attackY, LocalDateTime dateTime) {
+    public Turn(UUID id, UUID playerId, int attackX, int attackY, LocalDateTime dateTime, Match match) {
         this.id = id;
         this.playerId = playerId;
         this.attackX = attackX;
         this.attackY = attackY;
         this.dateTime = dateTime;
+        this.match = match;
     }
 
     public UUID getId() {
@@ -71,5 +80,47 @@ public class Turn {
 
     public void setPointsEarned(int pointsEarned) {
         this.pointsEarned = pointsEarned;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public void setPlayerId(UUID playerId) {
+        this.playerId = playerId;
+    }
+
+    public void setAttackX(int attackX) {
+        this.attackX = attackX;
+    }
+
+    public void setAttackY(int attackY) {
+        this.attackY = attackY;
+    }
+
+    public void setDateTime(LocalDateTime dateTime) {
+        this.dateTime = dateTime;
+    }
+
+    public Match getMatch() {
+        return match;
+    }
+
+    public void setMatch(Match match) {
+        this.match = match;
+    }
+
+    @Override
+    public String toString() {
+        return "Turn{" +
+                "id=" + id +
+                ", playerId=" + playerId +
+                ", attackX=" + attackX +
+                ", attackY=" + attackY +
+                ", dateTime=" + dateTime +
+                ", cell=" + cell +
+                ", pointsEarned=" + pointsEarned +
+                ", match=" + match +
+                '}';
     }
 }

@@ -11,11 +11,11 @@ public class MatchCreatedStub implements MatchCreatedPort {
         return match;
     }
 
-    public Match getGame() {
+    public Match getMatch() {
         return match;
     }
 
-    public void setGame(Match match) {
+    public void setMatch(Match match) {
         this.match = match;
     }
 }

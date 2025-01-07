@@ -27,9 +27,9 @@ public class TurnTakenAmqpPublisher implements TurnTakenPort {
     }
 
     @Override
-    public void turnTaken(UUID matchId, Turn turn) {
+    public void turnTaken(Turn turn) {
         final String routingKey = "match.turns";
-        TurnTakenEvent turnEvent = new TurnTakenEvent(matchId, turn.getPlayerId(), LocalDateTime.now(), turn.getPointsEarned());
+        TurnTakenEvent turnEvent = new TurnTakenEvent(turn.getMatch().getId(), turn.getPlayerId(), LocalDateTime.now(), turn.getPointsEarned());
         LOGGER.info("Publishing turn event {}", turnEvent);
         rabbitTemplate.convertAndSend(EXCHANGE_NAME, routingKey, turnEvent);
     }
