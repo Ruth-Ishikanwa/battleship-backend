@@ -28,8 +28,8 @@ class DefaultCreateMatchUseCaseStubbingTest {
         sut.createGame(new StartGameCommand(PLAYER1_ID, PLAYER2_ID, MATCH_ID));
         MatchCreatedStub gameCreatedStub = (MatchCreatedStub) matchCreatedPortList.getFirst();
 
-        assertEquals(PLAYER1_ID, gameCreatedStub.getGame().getPlayer1Id() );
-        assertEquals(PLAYER2_ID, gameCreatedStub.getGame().getPlayer2Id());
-        assertEquals(MATCH_ID, gameCreatedStub.getGame().getId());
+        assertEquals(PLAYER1_ID, gameCreatedStub.getMatch().getPlayer1Id() );
+        assertEquals(PLAYER2_ID, gameCreatedStub.getMatch().getPlayer2Id());
+        assertEquals(MATCH_ID, gameCreatedStub.getMatch().getId());
     }
 }

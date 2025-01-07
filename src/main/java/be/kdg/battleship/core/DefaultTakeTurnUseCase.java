@@ -1,6 +1,7 @@
 package be.kdg.battleship.core;
 
 import be.kdg.battleship.domain.Match;
+import be.kdg.battleship.domain.PlayerAchievement;
 import be.kdg.battleship.domain.Ship;
 import be.kdg.battleship.domain.Turn;
 
@@ -24,17 +25,21 @@ public class DefaultTakeTurnUseCase implements TakeTurnUseCase {
     private final MatchLoadPort matchLoadPort;
     private final ShipUpdatePort shipUpdatePort;
     private final ShipLoadPort shipLoadPort;
-    private final List<MatchUpdatePort> matchUpdatePorts;
-    private final TurnTakenPort turnTakenPort;
+    private final MatchUpdatePort matchUpdatePort;
+    private final List<TurnTakenPort> turnTakenPorts;
     private final MatchEndedPort matchEndedPort;
+    private final PlayerAchievementAssessor playerAchievementAssessor;
+    private final PlayerAchievementCreatedPort playerAchievementCreatedPort;
 
-    public DefaultTakeTurnUseCase(MatchLoadPort matchLoadPort, ShipUpdatePort shipUpdatePort, ShipLoadPort shipLoadPort, List<MatchUpdatePort> matchUpdatePorts, TurnTakenPort turnTakenPort, MatchEndedPort matchEndedPort) {
+    public DefaultTakeTurnUseCase(MatchLoadPort matchLoadPort, ShipUpdatePort shipUpdatePort, ShipLoadPort shipLoadPort, MatchUpdatePort matchUpdatePort, List<TurnTakenPort> turnTakenPorts, MatchEndedPort matchEndedPort, PlayerAchievementAssessor playerAchievementAssessor, PlayerAchievementCreatedPort playerAchievementCreatedPort) {
         this.matchLoadPort = matchLoadPort;
         this.shipUpdatePort = shipUpdatePort;
         this.shipLoadPort = shipLoadPort;
-        this.matchUpdatePorts = matchUpdatePorts;
-        this.turnTakenPort = turnTakenPort;
+        this.matchUpdatePort = matchUpdatePort;
+        this.turnTakenPorts = turnTakenPorts;
         this.matchEndedPort = matchEndedPort;
+        this.playerAchievementAssessor = playerAchievementAssessor;
+        this.playerAchievementCreatedPort = playerAchievementCreatedPort;
     }
 
     @Override
@@ -56,13 +61,14 @@ public class DefaultTakeTurnUseCase implements TakeTurnUseCase {
             Optional<Ship> shipOptional = shipLoadPort.loadShipById(shipId);
             if (shipOptional.isPresent()){
                 Ship ship = shipOptional.get();
-                ship.hit();
                 shipUpdatePort.updateShip(ship);
 
             }
         }
-        matchUpdatePorts.forEach(port -> port.matchUpdated(match));
-        turnTakenPort.turnTaken(match.getId(), turn);
+        matchUpdatePort.matchUpdated(match);
+        turnTakenPorts.forEach(turnPort -> turnPort.turnTaken(turn));
+        playerAchievementAssessor.playerAchievement(match.getId(), turn.getPlayerId())
+                .ifPresent(playerAchievementCreatedPort::playerAchievementCreated);
         if (match.isOver()){
             LOGGER.info("Match ID {} has ended", match.getId());
             matchEndedPort.matchEnded(match);

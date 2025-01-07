@@ -6,5 +6,5 @@ import java.util.UUID;
 
 public interface TurnTakenPort {
 
-    public void turnTaken(UUID matchId, Turn turn);
+    public void turnTaken(Turn turn);
 }

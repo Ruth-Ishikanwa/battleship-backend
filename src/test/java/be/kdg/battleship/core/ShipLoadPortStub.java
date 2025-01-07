@@ -8,8 +8,24 @@ import java.util.Optional;
 import java.util.UUID;
 
 public class ShipLoadPortStub implements ShipLoadPort {
+
+    private Ship ship;
+
+
+
     @Override
     public Optional<Ship> loadShipById(UUID id) {
-        return Optional.of(TestValues.SHIP);
+        if (ship != null && ship.getId().equals(id)){
+            return Optional.of(ship);
+        }
+        return Optional.empty();
+    }
+
+    public Ship getShip() {
+        return ship;
+    }
+
+    public void setShip(Ship ship) {
+        this.ship = ship;
     }
 }
