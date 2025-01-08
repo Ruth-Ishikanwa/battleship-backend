@@ -15,7 +15,7 @@ public class TestValues {
     public static final UUID NEARLY_FINISHED_MATCH_ID = UUID.randomUUID();
 
 
-    public static Match player2NearlyDefeatedMatch() {
+    public static Match player2OneShipRemainingWithOneHitLeftMatch() {
         Match NEARLY_FINISHED_MATCH = new Match(NEARLY_FINISHED_MATCH_ID,  PLAYER1_ID, PLAYER2_ID);
         Board board = NEARLY_FINISHED_MATCH.getBoardByPlayerId(PLAYER2_ID);
         List<Cell> occupiedCells = Arrays.stream(board.getCells())

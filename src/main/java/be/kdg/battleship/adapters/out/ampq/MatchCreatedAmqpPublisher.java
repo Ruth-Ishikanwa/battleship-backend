@@ -15,7 +15,7 @@ public class MatchCreatedAmqpPublisher implements MatchCreatedPort {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MatchCreatedAmqpPublisher.class);
 
-    private static final String EXCHANGE_NAME = "games_topic_exchange";
+    private static final String EXCHANGE_NAME = "match_created_fanout_exchange";
     private final RabbitTemplate rabbitTemplate;
 
     public MatchCreatedAmqpPublisher(RabbitTemplate rabbitTemplate) {
@@ -31,9 +31,9 @@ public class MatchCreatedAmqpPublisher implements MatchCreatedPort {
                 match.getId(),
                 match.getStartDateTime(),
                 "Battleship");
-        final String routingKey = "match.created";
+
         LOGGER.info("Publishing match create event {}", event);
-        rabbitTemplate.convertAndSend(EXCHANGE_NAME, routingKey, event);
+        rabbitTemplate.convertAndSend(EXCHANGE_NAME, "", event);
         return match;
     }
 }

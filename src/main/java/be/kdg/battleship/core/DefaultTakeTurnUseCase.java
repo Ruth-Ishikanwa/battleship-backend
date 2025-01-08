@@ -61,11 +61,11 @@ public class DefaultTakeTurnUseCase implements TakeTurnUseCase {
             Optional<Ship> shipOptional = shipLoadPort.loadShipById(shipId);
             if (shipOptional.isPresent()){
                 Ship ship = shipOptional.get();
+                ship.hit();
                 shipUpdatePort.updateShip(ship);
-
             }
         }
-        matchUpdatePort.matchUpdated(match);
+        match = matchUpdatePort.matchUpdated(match);
         turnTakenPorts.forEach(turnPort -> turnPort.turnTaken(turn));
         playerAchievementAssessor.playerAchievement(match.getId(), turn.getPlayerId())
                 .ifPresent(playerAchievementCreatedPort::playerAchievementCreated);

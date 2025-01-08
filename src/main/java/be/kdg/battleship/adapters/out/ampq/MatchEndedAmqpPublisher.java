@@ -24,14 +24,12 @@ public class MatchEndedAmqpPublisher implements MatchEndedPort {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MatchEndedAmqpPublisher.class);
 
-    private static final String EXCHANGE_NAME = "games_topic_exchange";
+    private static final String EXCHANGE_NAME = "match_ended_fanout_exchange";
     private final RabbitTemplate rabbitTemplate;
 
     public MatchEndedAmqpPublisher(RabbitTemplate rabbitTemplate) {
         this.rabbitTemplate = rabbitTemplate;
     }
-
-
 
     private PlayerMatchOutcome createMatchOutcome(Match match, UUID playerId) {
         boolean hasLost = match.getBoards().get(playerId).allShipsSunk();
@@ -48,10 +46,9 @@ public class MatchEndedAmqpPublisher implements MatchEndedPort {
                 match.getId(),
                 LocalDateTime.now(),
                 matchOutcomeList
-                );
-        final String routingKey = "match.ended";
+        );
         LOGGER.info("Publishing match end event {}", event);
-        rabbitTemplate.convertAndSend(EXCHANGE_NAME, routingKey, event);
-
+        rabbitTemplate.convertAndSend(EXCHANGE_NAME, "", event);
     }
 }
+
