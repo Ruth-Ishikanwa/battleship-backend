@@ -29,7 +29,7 @@ public class ThreeConsecutiveHitsPlayerAchievementAssessorImpl implements Player
         LOGGER.info("ThreeConsecutiveHitsPlayerAchievementAssessorImpl found turns of player {}", turns);
         List<Turn> mutableTurns = new ArrayList<>(turns);
 
-        // Sort turns by dateTime in descending order
+
         mutableTurns.sort((t1, t2) -> t2.getDateTime().compareTo(t1.getDateTime()));
 
         if (mutableTurns.size() >= 3 &&

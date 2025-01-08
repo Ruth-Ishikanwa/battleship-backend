@@ -134,8 +134,9 @@ public class MatchDbAdapter implements MatchCreatedPort, MatchLoadPort, MatchUpd
     }
 
     @Override
-    public void matchUpdated(Match match) {
+    public Match matchUpdated(Match match) {
         saveGame(match);
+        return loadGame(match.getId()).get();
     }
 
 

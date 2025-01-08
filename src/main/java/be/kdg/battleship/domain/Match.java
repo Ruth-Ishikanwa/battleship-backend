@@ -59,9 +59,6 @@ public class Match {
         Board board = boards.get(opponent);
         Turn turn = new Turn(currentPlayerId, attackX, attackY, this);
         turn = board.takeTurn(turn);
-        Turn finalTurn = turn;
-        Optional<Ship> shipOptional = board.getShips().stream().filter(s -> s.getId().equals(finalTurn.getAttackedShipId())).findAny();
-        shipOptional.ifPresent(Ship::hit);
         switchCurrentPlayer();
         return turn;
     }

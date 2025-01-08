@@ -5,8 +5,6 @@ import be.kdg.battleship.exceptions.MatchNotFoundException;
 import be.kdg.battleship.exceptions.TurnForbiddenException;
 import be.kdg.battleship.ports.in.TakeTurnCommand;
 import be.kdg.battleship.ports.out.MatchEndedPort;
-import be.kdg.battleship.ports.out.PlayerAchievementAssessor;
-import be.kdg.battleship.ports.out.PlayerAchievementCreatedPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -143,7 +141,7 @@ class DefaultTakeTurnUseCaseStubbingTest {
     @Test
     void sinkingPlayersLastShipShouldEndMatch() {
         // ARRANGE
-        Match nearlyFinishedMatch = TestValues.player2NearlyDefeatedMatch();
+        Match nearlyFinishedMatch = TestValues.player2OneShipRemainingWithOneHitLeftMatch();
         System.out.println(nearlyFinishedMatch);
         gameLoadPort.setMatch(nearlyFinishedMatch);
 

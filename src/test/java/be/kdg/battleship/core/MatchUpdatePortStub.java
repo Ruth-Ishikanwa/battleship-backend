@@ -7,8 +7,9 @@ public class MatchUpdatePortStub implements MatchUpdatePort {
     private Match match;
 
     @Override
-    public void matchUpdated(Match match) {
+    public Match matchUpdated(Match match) {
         this.match = match;
+        return this.match;
     }
 
     public Match getGame() {
