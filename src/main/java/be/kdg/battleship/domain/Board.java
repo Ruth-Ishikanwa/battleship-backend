@@ -14,9 +14,9 @@ public class Board {
         this.id = UUID.randomUUID();
         this.boardLength = boardLength;
         this.cells = new Cell[boardLength][boardLength];
-//        ships.add(new Ship(ShipType.CARRIER));
-//        ships.add(new Ship(ShipType.BATTLESHIP));
-//        ships.add(new Ship(ShipType.CRUISER));
+        ships.add(new Ship(ShipType.CARRIER));
+        ships.add(new Ship(ShipType.BATTLESHIP));
+        ships.add(new Ship(ShipType.CRUISER));
         ships.add(new Ship(ShipType.DESTROYER));
         initializeCells();
         randomizeShips();

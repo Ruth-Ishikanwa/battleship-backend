@@ -83,7 +83,7 @@ class DefaultTakeTurnUseCaseStubbingTest {
         // Ship has 1 more hit after being attacked
         assertEquals( numberOfHitsBeforeAttack+1, shipUpdatePort.getShip().getNumHits());
 
-        // Cell now has status "hit"
+        // Cell should now have status "hit"
         assertEquals(matchUpdatePort
                         .getGame()
                         .getBoardByPlayerId(opponentID)
@@ -183,4 +183,12 @@ class DefaultTakeTurnUseCaseStubbingTest {
         // Player 1's ships are not all sunk
         assertFalse(matchUpdatePort.getGame().getBoardByPlayerId(PLAYER1_ID).allShipsSunk());
     }
+
+
+
+
+
+
+
+
 }
