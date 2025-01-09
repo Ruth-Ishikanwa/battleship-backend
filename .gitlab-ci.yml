@@ -2,7 +2,7 @@ stages:
   - compile
   - test
   - build
-  - deploy
+
 
 variables:
   DOCKER_DRIVER: overlay2
@@ -38,6 +38,11 @@ compile:
   stage: compile
   script:
     - gradle compileJava
+  artifacts:
+    when: always
+    paths:
+      - build/classes/java/main/
+      - build/resources/main/
 
 
 test:
@@ -48,7 +53,7 @@ test:
   artifacts:
     when: always
     reports:
-      junit: ./build/test-results/test/**/TEST-*.xml
+      junit: "*/**./build/test-results/test/**/TEST-*.xml"
 
 
 # build boot image : couple of ways to make container image
