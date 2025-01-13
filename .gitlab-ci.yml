@@ -2,7 +2,7 @@ stages:
   - compile
   - test
   - build
-  - deploy
+
 
 variables:
   DOCKER_DRIVER: overlay2
@@ -38,6 +38,11 @@ compile:
   stage: compile
   script:
     - gradle compileJava
+  artifacts:
+    when: always
+    paths:
+      - build/classes/java/main/
+      - build/resources/main/
 
 
 test:
